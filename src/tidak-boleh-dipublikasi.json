@@ -1,0 +1,1736 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "SIPRIMA API",
+    "description": "Dokumentasi SIPRIMA (Laravel 12 + Sanctum + MySQL)",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://siprima.digitaltech.my.id/",
+      "description": "Local Server"
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Login user",
+        "operationId": "1d585920264f5c8043f605ae4e358708",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": ["email", "password"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "admin@siprima.local"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "admin123"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Berhasil login"
+          },
+          "401": {
+            "description": "Kredensial salah"
+          }
+        }
+      }
+    },
+    "/api/v1/assets": {
+      "get": {
+        "tags": ["Assets"],
+        "summary": "Daftar aset",
+        "operationId": "b09dac8aea0e1367387623921091ec95",
+        "parameters": [
+          {
+            "name": "include_deleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kategori",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Tambah aset",
+        "operationId": "65b2db051c6fee4ba9ed5d8455d099b9",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}": {
+      "get": {
+        "tags": ["Assets"],
+        "summary": "Detail aset",
+        "operationId": "1ef0439fc280d0966a861c373bf4ee20",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": ["Assets"],
+        "summary": "Update aset",
+        "operationId": "c2182ed51504127ad77630c07e29fee2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/archive": {
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Arsipkan aset",
+        "operationId": "b3401d8f2e9b09a66de7f8275c533577",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/restore": {
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Pulihkan aset",
+        "operationId": "96897b3df5c8e6765fd63cb602c172e0",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/assign": {
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Assign aset ke dinas/user",
+        "operationId": "497607b86f4092cdaa3b98d792635e84",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dinas_id": {
+                    "type": "integer",
+                    "example": 2
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/lifecycle": {
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Ubah status siklus aset",
+        "operationId": "87195008146dd55d2724c8154be96795",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "maintenance"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/generate-barcode": {
+      "post": {
+        "tags": ["Assets"],
+        "summary": "Generate barcode aset",
+        "operationId": "f2943c639147266fb9176d859c5877e4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assets/{id}/maintenance": {
+      "get": {
+        "tags": ["Assets", "Maintenance"],
+        "summary": "Daftar log maintenance by aset",
+        "operationId": "e0c3742ca4327dbb0db8bf52ee91d62c",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": ["Assets", "Maintenance"],
+        "summary": "Tambah log maintenance untuk aset",
+        "operationId": "146c9f4ec3abb1742b4baacee4ecd480",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaintenanceForAsset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Refresh token (re-issue)",
+        "operationId": "44d6505ee86a716f36a65c977632730c",
+        "responses": {
+          "200": {
+            "description": "Token baru"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Profil user saat ini",
+        "operationId": "600f6b01ba5e4e84d0b8bd77961473b7",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/roles": {
+      "get": {
+        "tags": ["Auth"],
+        "summary": "Role & permissions user",
+        "operationId": "9b376586a124ce1b0052e4b9072d5258",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/sso/redirect": {
+      "get": {
+        "tags": ["SSO"],
+        "summary": "Redirect ke portal SSO",
+        "operationId": "5843f58f314baaa5bedc9f55265758b6",
+        "responses": {
+          "302": {
+            "description": "Redirect URL"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sso/callback": {
+      "get": {
+        "tags": ["SSO"],
+        "summary": "Callback SSO",
+        "operationId": "6c0454207dc3df88bb7a723c82fe706a",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/service-desk/incidents": {
+      "post": {
+        "tags": ["Integrations - Service Desk"],
+        "summary": "Kirim insiden ke Service Desk",
+        "operationId": "37962607cfce73b8300f51a5281a8249",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/webhooks/service-desk": {
+      "post": {
+        "tags": ["Integrations - Service Desk"],
+        "summary": "Webhook update dari Service Desk",
+        "operationId": "e45df87d5eeb5f208a78b5688e0c610a",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/incidents": {
+      "get": {
+        "tags": ["Integrations - Service Desk"],
+        "summary": "Daftar insiden lokal (cache)",
+        "operationId": "731ed3ea980ce230c9c8d088f7567df8",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/change/requests": {
+      "post": {
+        "tags": ["Integrations - Change & CMDB"],
+        "summary": "Kirim Request for Change",
+        "operationId": "0379b9aade86f8c94a14b011be8d6304",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/webhooks/change": {
+      "post": {
+        "tags": ["Integrations - Change & CMDB"],
+        "summary": "Webhook update perubahan",
+        "operationId": "7563ebd898970a0b69838ef82bfa5c0e",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/changes": {
+      "get": {
+        "tags": ["Integrations - Change & CMDB"],
+        "summary": "Daftar perubahan aset",
+        "operationId": "b589c934289808444c65bcd84f1690fd",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cmdb/sync": {
+      "get": {
+        "tags": ["Integrations - Change & CMDB"],
+        "summary": "Sinkronisasi data aset ke CMDB",
+        "operationId": "75fe4cea4285a0c7e64f9655cd7e5d9f",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/maintenance": {
+      "get": {
+        "tags": ["Maintenance"],
+        "summary": "Daftar semua maintenance",
+        "operationId": "e67de55a0499045e4ba826511b57df71",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/maintenance/{id}": {
+      "get": {
+        "tags": ["Maintenance"],
+        "summary": "Detail maintenance",
+        "operationId": "d9b15f3cbae93224a43b2082eb906075",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": ["Maintenance"],
+        "summary": "Update maintenance",
+        "operationId": "747e66e994c164de712f12e0224b24e1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "done"
+                  },
+                  "biaya": {
+                    "type": "number",
+                    "format": "float",
+                    "example": 150000
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/masters/vendors": {
+      "get": {
+        "tags": ["Master Data"],
+        "summary": "List vendor",
+        "operationId": "e80af478b53df075c000925dac8cdce8",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/masters/risk-criteria": {
+      "get": {
+        "tags": ["Master Data"],
+        "summary": "Master kriteria risiko",
+        "operationId": "15bbe1ee7c613b5246923f309f755cec",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/masters/condition-status": {
+      "get": {
+        "tags": ["Master Data"],
+        "summary": "Kondisi aset",
+        "operationId": "6f10b3244f50ad26f7dd5648c7d4d965",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": ["Meta"],
+        "summary": "Health check",
+        "operationId": "f56d175ff66e5d7fc001f18cb782b51e",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/me": {
+      "get": {
+        "tags": ["Mobile"],
+        "summary": "Profil user mobile",
+        "operationId": "a3e17107fc3d09ccff05997350b04a78",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/devices/register": {
+      "post": {
+        "tags": ["Mobile"],
+        "summary": "Register device token",
+        "operationId": "dbd7c5ddccadd2812ec482a8114bba7c",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "device_token": {
+                    "type": "string",
+                    "example": "xxx"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "example": "android"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/assets/brief": {
+      "get": {
+        "tags": ["Mobile"],
+        "summary": "List aset singkat",
+        "operationId": "eac81fef3f533553961e5d33fdf1d376",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/work/my-tasks": {
+      "get": {
+        "tags": ["Mobile"],
+        "summary": "Tugas user (maintenance + insiden)",
+        "operationId": "5c2876f48ff51a9fd4a21744368c6b95",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/work/maintenance": {
+      "post": {
+        "tags": ["Mobile"],
+        "summary": "Input hasil maintenance (mobile)",
+        "operationId": "2f7246ab16e5cd247a02025ae4331031",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "asset_id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "hasil": {
+                    "type": "string",
+                    "example": "Selesai service"
+                  },
+                  "foto_bukti": {
+                    "type": "string",
+                    "example": "(base64/file url)"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mobile/v1/work/maintenance/{id}": {
+      "patch": {
+        "tags": ["Mobile"],
+        "summary": "Update status maintenance (mobile)",
+        "operationId": "636929ede251ffa3cc249868cd9846d7",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "done"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/assets-summary": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Ringkasan aset",
+        "operationId": "dcf0e9b4b21eedfc766e9031c700b0bd",
+        "parameters": [
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/maintenance-costs": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Biaya maintenance",
+        "operationId": "73518280e2f13b8b8b12a813f9fa8e27",
+        "parameters": [
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/risk-heatmap": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Heatmap risiko",
+        "operationId": "999e072c0ed012b817818d0a78185d09",
+        "parameters": [
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/risk-summary": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Ringkasan risiko",
+        "operationId": "76607c05722f56572df09943a44e34f3",
+        "parameters": [
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/finance": {
+      "get": {
+        "tags": ["Reports"],
+        "summary": "Total biaya lintas modul",
+        "operationId": "4c969eb12e28410bbd7c26c4d18b7620",
+        "parameters": [
+          {
+            "name": "dinas_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "tags": ["Audit"],
+        "summary": "Audit log global",
+        "operationId": "39093849fe7dc4d041adeb92f8e4802c",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/audit/{entity}/{id}": {
+      "get": {
+        "tags": ["Audit"],
+        "summary": "Audit detail per entitas",
+        "operationId": "6df12b73c4ceab0face947c0da61f5d2",
+        "parameters": [
+          {
+            "name": "entity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks": {
+      "get": {
+        "tags": ["Risks"],
+        "summary": "Daftar risiko",
+        "operationId": "d5ef39749e754fa753b935dcaddc369e",
+        "parameters": [
+          {
+            "name": "asset_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prioritas",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_deleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": ["Risks"],
+        "summary": "Tambah risiko",
+        "operationId": "7e7e8cf21d0a054130cd0e34ad9a2da2",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}": {
+      "get": {
+        "tags": ["Risks"],
+        "summary": "Detail risiko",
+        "operationId": "30ee8ca5c38f46544b484713b13d81fb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": ["Risks"],
+        "summary": "Update risiko",
+        "operationId": "103aa4cbf5ad84993617fc718ec25574",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}/status": {
+      "patch": {
+        "tags": ["Risks"],
+        "summary": "Ubah status risiko",
+        "operationId": "b1967e7dc6a147f06acf18e719b81c60",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "mitigating"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}/archive": {
+      "post": {
+        "tags": ["Risks"],
+        "summary": "Arsipkan risiko",
+        "operationId": "988fd15f52d5ca930c793967ec0e95d1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}/restore": {
+      "post": {
+        "tags": ["Risks"],
+        "summary": "Pulihkan risiko",
+        "operationId": "38f535392ff083b788cc11bdeb06e64d",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}/treatments": {
+      "post": {
+        "tags": ["Risks"],
+        "summary": "Tambah tindakan mitigasi",
+        "operationId": "c964b808d5456bcb264597c0095aa122",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RiskTreatmentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risks/{id}/treatments/{tid}": {
+      "patch": {
+        "tags": ["Risks"],
+        "summary": "Update tindakan mitigasi",
+        "operationId": "6808ab3ba9e7c4dc36c609303310c332",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "tid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LoginRequest": {
+        "required": ["email", "password"],
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@siprima.local"
+          },
+          "password": {
+            "type": "string",
+            "example": "admin123"
+          }
+        },
+        "type": "object"
+      },
+      "AssetCreate": {
+        "required": ["nama", "kategori", "dinas_id"],
+        "properties": {
+          "kategori": {
+            "type": "string",
+            "example": "Peralatan"
+          },
+          "nama": {
+            "type": "string",
+            "example": "Laptop Acer Aspire"
+          },
+          "dinas_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nilai_perolehan": {
+            "type": "number",
+            "format": "float",
+            "example": 8500000
+          }
+        },
+        "type": "object"
+      },
+      "MaintenanceForAsset": {
+        "required": ["jenis"],
+        "properties": {
+          "jenis": {
+            "type": "string",
+            "example": "Service rutin"
+          },
+          "biaya": {
+            "type": "number",
+            "format": "float",
+            "example": 150000
+          },
+          "vendor": {
+            "type": "string",
+            "example": "CV. Sejahtera"
+          },
+          "catatan": {
+            "type": "string",
+            "example": "Ganti thermal paste"
+          }
+        },
+        "type": "object"
+      },
+      "RiskCreate": {
+        "required": [
+          "judul",
+          "asset_id",
+          "probabilitas",
+          "dampak_nilai",
+          "status"
+        ],
+        "properties": {
+          "judul": {
+            "type": "string",
+            "example": "Jaringan sering down"
+          },
+          "asset_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "probabilitas": {
+            "type": "integer",
+            "example": 3
+          },
+          "dampak_nilai": {
+            "type": "integer",
+            "example": 4
+          },
+          "status": {
+            "type": "string",
+            "example": "open"
+          }
+        },
+        "type": "object"
+      },
+      "RiskTreatmentCreate": {
+        "required": ["strategi", "aksi"],
+        "properties": {
+          "strategi": {
+            "type": "string",
+            "example": "Mitigate"
+          },
+          "aksi": {
+            "type": "string",
+            "example": "Pasang UPS"
+          },
+          "biaya": {
+            "type": "number",
+            "format": "float",
+            "example": 2000000
+          },
+          "target_tanggal": {
+            "type": "string",
+            "format": "date",
+            "example": "2025-12-31"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "bearerFormat": "JWT",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth",
+      "description": "Auth"
+    },
+    {
+      "name": "Assets",
+      "description": "Assets"
+    },
+    {
+      "name": "Maintenance",
+      "description": "Maintenance"
+    },
+    {
+      "name": "SSO",
+      "description": "SSO"
+    },
+    {
+      "name": "Integrations - Service Desk",
+      "description": "Integrations - Service Desk"
+    },
+    {
+      "name": "Integrations - Change & CMDB",
+      "description": "Integrations - Change & CMDB"
+    },
+    {
+      "name": "Master Data",
+      "description": "Master Data"
+    },
+    {
+      "name": "Meta",
+      "description": "Meta"
+    },
+    {
+      "name": "Mobile",
+      "description": "Mobile"
+    },
+    {
+      "name": "Reports",
+      "description": "Reports"
+    },
+    {
+      "name": "Audit",
+      "description": "Audit"
+    },
+    {
+      "name": "Risks",
+      "description": "Risks"
+    }
+  ]
+}
